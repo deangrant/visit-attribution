@@ -1,20 +1,29 @@
 version: 2
 
-updates:
-  - package-ecosystem: github-actions
-    directory: /
+multi-ecosystem-groups:
+  dependencies:
     schedule:
       interval: weekly
       day: sunday
-    cooldown:
-      default-days: 21
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 21
+    labels:
+      - dependabot
 
+updates:
   - package-ecosystem: cargo
     directory: /
-    schedule:
-      interval: weekly
-      day: sunday
+    patterns: ["*"]
+    multi-ecosystem-group: dependencies
     cooldown:
       default-days: 21
-    open-pull-requests-limit: 5
+    labels:
+      - ecosystem:cargo
+
+  - package-ecosystem: github-actions
+    directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: dependencies
+    cooldown:
+      default-days: 21
+    labels:
+      - ecosystem:github-actions
