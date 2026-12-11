@@ -82,10 +82,7 @@ fn try_extend_density_member(
         .rev()
         .take(8)
         .any(|m| haversine_m(m.point, cur.point) <= dist_threshold_m);
-    if !near && to_last > dist_threshold_m {
-        return false;
-    }
-    true
+    near || to_last <= dist_threshold_m
 }
 
 pub(super) fn push_if_dense_enough(
